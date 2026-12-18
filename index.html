@@ -46,7 +46,7 @@ body{
   padding-bottom:84px;
 }
 
-/* Top bar */
+/* Top bar — compact, zero-overlap mobile header */
 .topbar{
   position:sticky;top:0;z-index:40;
   background:var(--bg);
@@ -54,16 +54,17 @@ body{
 }
 .topbar-in{
   max-width:1180px;margin:0 auto;
-  padding:8px 14px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:7px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;
 }
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.01em}
-.brand .tag{background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:.03em}
-.controls{display:flex;align-items:center;gap:6px}
+.brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
+.brand .tag{background:var(--acc);color:var(--acc-ink);font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:.03em}
+@media(max-width:410px){.brand .tag{display:none}}
+.controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .btn-sm{
-  display:inline-flex;align-items:center;gap:5px;
-  min-height:38px;padding:6px 11px;
-  font:600 13.5px/1 "Hanken Grotesk",system-ui,sans-serif;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:36px;padding:6px 10px;white-space:nowrap;flex-shrink:0;
+  font:700 13px/1 "Hanken Grotesk",system-ui,sans-serif;
   color:var(--ink);background:var(--surface);
   border:1.5px solid var(--line);border-radius:8px;cursor:pointer;
   transition:background .15s,border-color .15s;
@@ -74,34 +75,38 @@ body{
   outline:3px solid var(--acc);outline-offset:2px;
 }
 
-/* Unit Tab Bar */
+/* Unit Tab Bar — flex-shrink:0 guarantees ZERO squashing/overlap on phones */
 .unit-nav{
   background:var(--bg);
-  border-bottom:1px solid var(--line);
+  border-top:1px solid var(--line);
   overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
 }
 .unit-nav::-webkit-scrollbar{display:none}
 .unit-nav-in{
   max-width:1180px;margin:0 auto;
-  padding:8px 14px;
-  display:flex;gap:6px;white-space:nowrap;
+  padding:7px 12px;
+  display:flex;align-items:center;gap:6px;
+  width:max-content;min-width:100%;
 }
 .tab-btn{
-  min-height:40px;padding:7px 13px;
-  font:700 14px/1 "Hanken Grotesk",system-ui,sans-serif;
-  color:var(--ink);background:transparent;
+  flex:0 0 auto;white-space:nowrap;
+  min-height:36px;padding:6px 12px;
+  font:700 13.5px/1 "Hanken Grotesk",system-ui,sans-serif;
+  color:var(--ink);background:var(--surface);
   border:1.5px solid var(--line);border-radius:999px;cursor:pointer;
   display:inline-flex;align-items:center;gap:6px;
 }
-.tab-btn .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tab-btn .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
 .tab-btn[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-/* Search Bar */
+/* Collapsible Search Bar */
 .search-bar{
+  display:none;
   max-width:1180px;margin:0 auto;
-  padding:8px 14px 10px;
-  display:flex;gap:8px;align-items:center;
+  padding:0 12px 9px;
+  gap:8px;align-items:center;
 }
+.search-bar.open{display:flex}
 .search-wrap{position:relative;flex:1}
 .search-wrap input{
   width:100%;min-height:40px;padding:8px 34px 8px 12px;
@@ -366,48 +371,104 @@ figure.diag figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-alig
 }
 .unit-footer button.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
 
-/* CRAM MODE: hides intuition prose, spotlights formulas, tables, code & scoring cards */
-body.cram-mode .intuition{display:none!important}
-body.cram-mode .cram-hide{display:none!important}
-.cram-banner{
-  display:none;
+/* 5-MIN PHOTOGRAPHIC CRAM WALL */
+#cramWall{display:none}
+body.cram-mode #cramWall{display:block}
+body.cram-mode #fullPanels,
+body.cram-mode .unit-nav{display:none!important}
+
+.cram-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
   background:var(--acc);color:var(--acc-ink);
-  padding:8px 14px;font-weight:800;font-size:13.5px;text-align:center;
+  padding:9px 12px;border-radius:8px;margin-bottom:12px;
+  font-weight:800;font-size:13.5px;
 }
-body.cram-mode .cram-banner{display:block}
+.cram-jumps{
+  display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding-bottom:8px;margin-bottom:8px;
+}
+.cram-jumps::-webkit-scrollbar{display:none}
+.cram-jumps a{
+  flex:0 0 auto;white-space:nowrap;text-decoration:none;
+  padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:800;
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
+}
+.cram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px}
+.csheet{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:9px;
+  padding:11px 12px;margin-bottom:10px;
+  font-size:13.5px;line-height:1.45;
+}
+.csheet.c-form{border-top:4px solid var(--acc);background:var(--bg);border-color:var(--ink)}
+.csheet.c-u1{border-top:4px solid var(--u1)}
+.csheet.c-u2{border-top:4px solid var(--u2)}
+.csheet.c-u3{border-top:4px solid var(--u3)}
+.csheet.c-u5{border-top:4px solid var(--u5)}
+.csheet.c-trap{border-top:4px solid var(--bad)}
+.csheet-title{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  font-weight:800;font-size:15px;letter-spacing:-.01em;margin:0 0 8px;
+  padding-bottom:5px;border-bottom:1px solid var(--line);
+}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:7px}
+.fbox{
+  background:var(--surface);border:1px solid var(--line);border-left:3.5px solid var(--acc);
+  border-radius:6px;padding:8px 9px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.2px;line-height:1.62;
+}
+.fbox b.ft{
+  display:block;font-family:"Hanken Grotesk",system-ui,sans-serif;
+  font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:2px;
+}
+.clist{margin:0;padding-left:16px}
+.clist li{margin-bottom:4px}
+.cmono{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.45;
+  background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 9px;
+  overflow-x:auto;white-space:pre;margin:6px 0;
+}
+.cmicro{display:grid;gap:5px;margin-top:6px}
+.cmicro-row{
+  background:var(--bg);border:1px solid var(--line);border-radius:6px;
+  padding:6px 8px;font-size:12.8px;line-height:1.4;
+}
+.trap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px}
+.trap{
+  background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--bad);
+  border-radius:6px;padding:6px 8px;font-size:12.6px;line-height:1.38;
+}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<div class="cram-banner">⚡ CRAM MODE ON — Intuition paragraphs hidden. Showing only formulas, scoring tables, skeletons &amp; guaranteed repeats.</div>
-
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <span>ESD CIE Master</span>
-      <span class="tag">U1 · U2 · U3 · U5</span>
+      <span>ESD CIE</span>
+      <span class="tag">U1·2·3·5</span>
     </div>
     <div class="controls">
-      <button id="cramBtn" class="btn-sm" type="button" aria-pressed="false" title="Toggle 15-minute Time-Crunch Scoring Mode">⚡ Cram Mode</button>
+      <button id="cramBtn" class="btn-sm" type="button" aria-pressed="false" title="5-Minute Photographic Exam Cheat Sheet">⚡ 5-Min Cram</button>
+      <button id="searchToggle" class="btn-sm" type="button" aria-expanded="false" title="Search all units">🔍</button>
       <button id="themeBtn" class="btn-sm" type="button" title="Switch Light / Dark theme">🌙</button>
     </div>
   </div>
   <nav class="unit-nav" aria-label="Units">
     <div class="unit-nav-in" role="tablist">
-      <button class="tab-btn" role="tab" data-tab="plan" aria-selected="true">🎯 Battle Plan</button>
-      <button class="tab-btn" role="tab" data-tab="u1" aria-selected="false"><i class="dot" style="background:var(--u1)"></i>Unit 1</button>
-      <button class="tab-btn" role="tab" data-tab="u2" aria-selected="false"><i class="dot" style="background:var(--u2)"></i>Unit 2</button>
-      <button class="tab-btn" role="tab" data-tab="u3" aria-selected="false"><i class="dot" style="background:var(--u3)"></i>Unit 3</button>
-      <button class="tab-btn" role="tab" data-tab="u5" aria-selected="false"><i class="dot" style="background:var(--u5)"></i>Unit 5</button>
-      <button class="tab-btn" role="tab" data-tab="quiz" aria-selected="false">⚡ Quiz Bank</button>
-      <button class="tab-btn" role="tab" data-tab="check" aria-selected="false">✅ Checklist</button>
+      <button class="tab-btn" role="tab" data-tab="plan" aria-selected="true">🎯 Plan</button>
+      <button class="tab-btn" role="tab" data-tab="u1" aria-selected="false"><i class="dot" style="background:var(--u1)"></i>U1</button>
+      <button class="tab-btn" role="tab" data-tab="u2" aria-selected="false"><i class="dot" style="background:var(--u2)"></i>U2</button>
+      <button class="tab-btn" role="tab" data-tab="u3" aria-selected="false"><i class="dot" style="background:var(--u3)"></i>U3</button>
+      <button class="tab-btn" role="tab" data-tab="u5" aria-selected="false"><i class="dot" style="background:var(--u5)"></i>U5</button>
+      <button class="tab-btn" role="tab" data-tab="quiz" aria-selected="false">⚡ Quiz</button>
+      <button class="tab-btn" role="tab" data-tab="check" aria-selected="false">✅ Check</button>
     </div>
   </nav>
-  <div class="search-bar">
+  <div class="search-bar" id="searchBar">
     <div class="search-wrap">
-      <input id="searchInput" type="search" placeholder="Search any topic, formula, IC, or question (e.g., Hamming, IWDG, Amdahl, DS1307, CAN)..." autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Search formula, IC, topic (Hamming, IWDG, CAN, DS1307...)" autocomplete="off">
       <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">×</button>
     </div>
   </div>
@@ -418,6 +479,190 @@ body.cram-mode .cram-banner{display:block}
 </div>
 
 <main>
+
+<!-- ==================== 5-MIN PHOTOGRAPHIC CRAM WALL ==================== -->
+<section id="cramWall" aria-label="5-Minute Photographic Cram Sheet">
+  <div class="cram-head">
+    <span>5-MIN PHOTOGRAPHIC CRAM WALL · U1 · U2 · U3 · U5</span>
+    <span>ZERO FLUFF · PURE SCORING</span>
+  </div>
+  <div class="cram-jumps">
+    <a href="#cw-form">📐 Formulas &amp; Numbers</a>
+    <a href="#cw-u1">🔷 U1 Basics</a>
+    <a href="#cw-u2">🟣 U2 Memory</a>
+    <a href="#cw-u3">🟠 U3 I/O &amp; Bus</a>
+    <a href="#cw-u5">🟢 U5 RTOS</a>
+    <a href="#cw-traps">💀 12 Quiz Traps</a>
+  </div>
+
+  <!-- 1. ALL FORMULAS + EXACT EXAM ANSWERS -->
+  <div id="cw-form" class="csheet c-form">
+    <div class="csheet-title"><span>📐 EVERY FORMULA + EXACT EXAM ANSWERS</span><span class="badge b-hot">SCAN FIRST</span></div>
+    <div class="fgrid">
+      <div class="fbox">
+        <b class="ft">Amdahl's Law (U1 · 6×)</b>
+        S = 1 / [ (1 − ΣFᵢ) + Σ(Fᵢ / Nᵢ) ]<br>
+        Slowdown by k ⇒ <mark>Nᵢ = 1/k</mark><br>
+        • Alpha/Beta/Gamma: <mark>Beta 1.266× &gt; Gamma 1.239×</mark> (1.022×)<br>
+        • ML GPU (60/25/10): <mark>GPU 2.143× &gt; 6×MM 2.00×</mark><br>
+        • 100→80 (algo 40): 60+40/s=80 ⇒ <mark>s = 2×</mark><br>
+        • 40% @ 4×: 1/(0.6+0.1) = <mark>1.429×</mark>
+      </div>
+      <div class="fbox">
+        <b class="ft">Pipeline, CPI &amp; Throughput (U1)</b>
+        τ = max(τᵢ) + d &nbsp;|&nbsp; f = 1/τ<br>
+        Tₖ = (k+n−1)τ &nbsp;|&nbsp; Sₖ = nk/(k+n−1) → k<br>
+        • (3.2,2.9,4.1,3.3,3.5)+0.4 ⇒ <mark>τ=4.5ns · f=222.2MHz</mark><br>
+        • Branch I4→I9 (5,7,10,8,6)+1: 11ns×15 = <mark>165 ns</mark><br>
+        • IPC=1.4, τ=1.2ns ⇒ <mark>1.167 GIPS</mark><br>
+        • 100k fps × 5000i @ 2GHz ⇒ <mark>CPI = 4</mark><br>
+        • 2GHz (0.5ns), 100ns RAM ⇒ <mark>Miss = 200 cyc</mark>
+      </div>
+      <div class="fbox">
+        <b class="ft">MAC/s Hardware Selection (U1 · 3×)</b>
+        1D FIR: MAC/s = N_f × L × f_s<br>
+        • Audio: 8×512×96k = <mark>393.2 MMAC/s</mark> → <mark>SHARC 900M</mark><br>
+        &nbsp; (ARM PIO 300M fails; DMA 436M &gt;90% CPU)<br>
+        2D Blur: M × N × K_x × K_y × 30 fps<br>
+        • 180²×3²×30 = <mark>8.75M</mark> | 200²×6²×30 = <mark>43.2M</mark><br>
+        &nbsp; → <mark>Intel Stratix FPGA</mark> (2D spatial parallelism)<br>
+        • FullHD 1920×1080×30×25i = <mark>1.56 GIPS</mark> → GPU/FPGA
+      </div>
+      <div class="fbox">
+        <b class="ft">Hamming Code (U2 · 10M!)</b>
+        2ʳ ≥ m+r+1 · Parity @ <mark>1, 2, 4, 8, 16</mark> (EVEN)<br>
+        P1:1,3,5,7,9,11… | P2:2,3,6,7,10,11…<br>
+        P4:4..7,12..15 | P8:8..15 | P16:16..20<br>
+        Syndrome [P16 P8 P4 P2 P1]₂ = <mark>Error Bit #</mark><br>
+        • 10011010 (8b→12b) = <mark>011100101010</mark><br>
+        • 111011100011101 (15b→20b)=<mark>00101100111000111101</mark>
+      </div>
+      <div class="fbox">
+        <b class="ft">Cache Split &amp; DRAM Refresh (U2 · 5×)</b>
+        S = C/(E·B) · [TAG | SET(log₂S) | WRD | BYTE]<br>
+        512KB, 64B blk, 4B wrd, 8-way ⇒ <mark>16b Tag | 10b Set | 4b Wrd | 2b Byte</mark><br>
+        • 0xABC89988 → <mark>Set 614, Wrd 2 (3rd)</mark><br>
+        • 0x48566FFF → <mark>Set 447, Wrd 15 (16th)</mark><br>
+        • 0x485669AC → <mark>Set 422, Wrd 11 (12th)</mark> (Dir: Set 6566)<br>
+        • 0x7245E824 (32KB Dir) → Start <mark>0x7245E800</mark><br>
+        • DRAM Refresh = 4ms / 256 rows = <mark>15.625 µs</mark>
+      </div>
+      <div class="fbox">
+        <b class="ft">AMAT (U2 · 10M) &amp; IWDG (U3 · 10M)</b>
+        AMAT = (1−m)H + m·M_p (75% I, 25% D, M_p=50)<br>
+        • 4KB: <mark>Split 3.61 vs Unif 5.48</mark> | 8KB: 2.65 vs 4.19<br>
+        • 16KB: 2.03 vs 3.38 | 32KB: 1.73 vs 2.96<br>
+        → <mark>Split ALWAYS wins</mark> (no 2-cyc port hazard!)<br>
+        IWDG: <mark>t = 31.25µs × (4·2^PR) × (RL+1)</mark><br>
+        • 100ms (60ms/B) → <mark>PR=4 (div 64), RL=49</mark><br>
+        • 50ms ADC → <mark>PR=2 (div 16), RL=99</mark>
+      </div>
+    </div>
+  </div>
+
+  <div class="cram-grid">
+    <!-- 2. UNIT 1 SNAPSHOT -->
+    <div id="cw-u1" class="csheet c-u1">
+      <div class="csheet-title"><span>🔷 U1 · BASICS, FSM &amp; CPU BOOST</span><span class="badge b-u1">UNIT 1</span></div>
+      <ul class="clist">
+        <li><strong>Typical ES (5M):</strong> <code>Sensors → I/O(ADC) → Core [MCU/MPU/DSP/PLD/ASIC/COTS] ↔ ROM/RAM + Comms → I/O(DAC/PWM) → Actuators</code>.</li>
+        <li><strong>6 Chars (6M):</strong> App-specific · Reactive &amp; RT · Harsh env · Distributed (Car CAN) · Small/Light · Power concerns.</li>
+        <li><strong>Reactive vs RT:</strong> Reactive = runs at env pace (washer); RT = <strong>deterministic deadline</strong> (Hard: airbag/ABS; Soft: video).</li>
+        <li><strong>CPU Boost (4–6M):</strong>
+          <mark>VLIW</mark> = 256–1024b word, <strong>compiler</strong> code compaction (SHARC, TI C6x) ·
+          <mark>Superscalar</mark> = HW multi-pipe <strong>ILP</strong> (2–5/cyc, Cortex-A/i7) ·
+          <mark>Multicore</mark> = <strong>TLP</strong> (&lt;4GHz wall; Homo vs Hetero TI OMAP/Snapdragon; race conditions) ·
+          <mark>HW Accel invoke</mark> = <strong>Libraries, Auto-vec, Intrinsics, ASM</strong>.</li>
+        <li><strong>CoreMark (Quiz 2×):</strong> Replaces 1984 Dhrystone; tests <strong>List, Matrix, State Machine, CRC</strong>.</li>
+        <li><strong>FSM → Seq C (8–10M):</strong> <code>enum states → draw circles+arrows → while(1){ read; switch(state){ out; next; } }</code>. (Seat Belt: 3 states; Headlight: OFF/HIGH/LOW; Elevator: Idle/Up/Down/DoorOpen; ATM: Idle/PIN/Menu/Withdraw/Bal + 30s timeout).</li>
+        <li><strong>Burj Khalifa (10M):</strong> Acoustic/Piezo sensor → Amp/ADC → Zone STM32 (Panel ID) → CAN/RS-485 → GSM/LoRa alert. <strong>21°C/19°C (6M):</strong> Active-high <strong>Interrupt</strong> (aperiodic, MCU sleeps, &lt;50ms).</li>
+      </ul>
+    </div>
+
+    <!-- 3. UNIT 2 SNAPSHOT -->
+    <div id="cw-u2" class="csheet c-u2">
+      <div class="csheet-title"><span>🟣 U2 · MEMORY, SRAM &amp; CACHE</span><span class="badge b-u2">UNIT 2</span></div>
+      <ul class="clist">
+        <li><strong>Hierarchy:</strong> Regs → L1/TCM (<mark>TCM NEVER evicts!</mark>) → L2 → Main (SRAM/DRAM/Flash) → Disk. Units: <code>CPU↔Cache=Word</code> · <code>Cache↔RAM=Block</code> · <code>RAM↔Disk=Page</code>.</li>
+        <li><strong>Locality C Fix (Quiz):</strong> C is <strong>row-major</strong> → <code>for(i) for(j) A[i][j]</code>! Video frames + 1D loop = <strong>both spatial</strong>.</li>
+        <li><strong>SRAM vs DRAM vs Flash:</strong> SRAM = <strong>6T latch</strong> (cache) · DRAM = <strong>1T+1C</strong>, destructive read, RAS/CAS mux, refresh (Distributed vs Burst), DDR = both edges · Flash = block erase (<strong>NOR</strong>=code, <strong>NAND</strong>=mass).</li>
+        <li><strong>ECC Cons (Quiz):</strong> Higher cost · ~2% slower · Higher power.</li>
+        <li><strong>NAND Addr Quiz (2×):</strong> 2716 (A10..A0) + NAND(A19..A11, ~IO/M̅) ⇒ <mark>0xFF800 – 0xFFFFF</mark>.</li>
+        <li><strong>SRAM 4K×16 from 1K×8 (12–15M):</strong> <mark>8 chips</mark> (4 sets × 2 wide), <code>74373</code> latches (AS0/AS1/DS0/DS1), <code>A9..A0</code> to chips, <code>A11..A10</code>→2:4 dec + <code>A15..A12=0000</code>→<code>CS0̅..CS3̅</code> (<code>0000–0FFFH</code>). <strong>Harvard 32KB:</strong> <code>A14..A0</code> both; <code>A15=0</code>→RAM (<code>0000–7FFF</code>); <code>A15=1,PSEN̅=0</code>→ROM (<code>8000–FFFF</code>). <strong>CY7C128A:</strong> Read <code>CE̅=0,OE̅=0,WE̅=1</code>; Write <code>CE̅=0,WE̅=0,OE̅=1</code>.</li>
+        <li><strong>Cache Policies &amp; Coherency (6M):</strong> <strong>Middle-bit index</strong> = spatial locality · <strong>LRU</strong> (1b for 2-way) vs FIFO/LIFO · <strong>Write-Through</strong> (both) vs <strong>Write-Back</strong> (dirty bit) · <strong>Coherency:</strong> P1 writes <code>X→X'</code>, P2 has stale <code>X</code> → <strong>Snoopy Bus</strong>: <mark>Write-Invalidate</mark> OR <mark>Write-Update</mark>.</li>
+      </ul>
+    </div>
+
+    <!-- 4. UNIT 3 SNAPSHOT -->
+    <div id="cw-u3" class="csheet c-u3">
+      <div class="csheet-title"><span>🟠 U3 · WDT, NVIC, I2C/I3C/SPI, CAN, SATA, PCIe</span><span class="badge b-u3">UNIT 3</span></div>
+      <div class="cmicro">
+        <div class="cmicro-row"><strong>I²C vs I³C vs SPI (5×):</strong>
+          <code>I2C</code>: 2w (SDA,SCL) · Open-drain+pullup · 7/10b SW addr · Wired-AND (0 wins) + Clock Stretch · 100k–3.4M<br>
+          <code>I3C</code>: 2w · Open-drain arb + <strong>Push-pull</strong> data · <strong>Dynamic 7b</strong> + CCC + <strong>IBI</strong> (no INT pin) · <strong>12.5–33 Mbps</strong><br>
+          <code>SPI</code>: 4+w (MOSI,MISO,SCLK,SS) · Push-pull · <strong>HW SS pin</strong> · Full-duplex · No arb · 10s of MHz</div>
+        <div class="cmicro-row"><strong>I2C CSL Read (4× Repeat!):</strong>
+          <code>Init→Start→Addr(a,0)→WaitAck→Write(reg)→WaitAck→Start→Addr(a,1)→WaitAck→for[Read + (last?NoAck:Ack)]→Stop</code></div>
+        <div class="cmicro-row"><strong>STM32 Chip Addrs &amp; HAL (10–20M):</strong>
+          Wiring (3M): <code>PB6=SCL, PB7=SDA + 4.7kΩ pull-ups to 3.3V</code>.<br>
+          • <strong>24LC256:</strong> <mark>0xA0</mark> (WP→GND, <strong>2-byte</strong> addr: <code>buf[0]=a&gt;&gt;8; buf[1]=a&amp;0xFF</code>)<br>
+          • <strong>AT24C16A Pg4:</strong> <mark>0xA8</mark> (<code>1010_100_0</code>, <strong>1-byte</strong> addr <code>0x20</code>)<br>
+          • <strong>DS1307 RTC:</strong> <mark>0xD0</mark> (<code>0x68&lt;&lt;1</code>, BCD <code>0x00–0x06</code>, <strong>CH bit7=0</strong>, bit6=12h)<br>
+          • <strong>TC72 SPI:</strong> <code>PA5=SCK,PA7=SDI,PA6=SDO,PA4=CE(Active-HI)</code> · ctrl <code>{0x80,0x00}</code>, read <code>0x02</code> (2B)<br>
+          • <strong>IWDG Safe:</strong> LSI 32kHz (Stop/Standby!) · <code>if(HAL_I2C_...==HAL_OK) HAL_IWDG_Refresh(&amp;hiwdg);</code></div>
+        <div class="cmicro-row"><strong>Interrupt Controller / NVIC (4×):</strong> Peripherals→IC (Masking, Pending, Priority, Vector)→CPU. Cortex-M4: <code>1–15 Sys</code> (Reset -3, NMI -2, HardFault -1, SysTick 15), <code>16–255 Ext</code> (240 IRQs, smaller # = higher prio), Vector=<code>4×N</code>, Auto-pushes <strong>8 regs</strong> (<code>xPSR,PC,LR,R12,R3..R0</code>), <code>EXC_RETURN=0xFFFFFFF9</code>, Mask: <code>PRIMASK / FAULTMASK / BASEPRI</code>.</div>
+        <div class="cmicro-row"><strong>CAN (3×):</strong> Twisted pair, NRZ+bit-stuff, Broadcast+local filter, NO node addr (ID=prio), <strong>CSMA/CD+NDA</strong>. Diff: Recessive <code>1</code> = <code>2.5V/2.5V (0V)</code>, Dominant <code>0</code> = <code>3.5V/1.5V (2V)</code> (noise immunity, low EMI, long dist). 4 Frames: <code>Data, Remote (no data), Error, Overload</code>.<br>
+        Data Frame: <mark>SOF(1) | Arb(11+RTR) | Ctrl(6,4b DLC) | Data(0–8B) | CRC(15+1) | ACK(2) | EOF(7×1)</mark></div>
+        <div class="cmicro-row"><strong>SATA (4×) &amp; PCIe (Model):</strong><br>
+        • <strong>SATA</strong> (3–6Gb/s, AHCI hot-swap, 8b/10b, LVDS 1.2V±350mV): <strong>PHY</strong>(diff pairs, float idle) · <strong>Link</strong>(Frame+CRC, Flow, Addr, Hot-plug) · <strong>Transport</strong>(Cmd Queue, Power).<br>
+        • <strong>PCIe</strong> (x1–x16 lanes, PnP): <strong>PHY</strong>(encode, clk rec, lanes) · <strong>Data Link</strong>(Init, Credit Flow, CRC+Retry) · <strong>Transaction</strong>(<strong>TLPs</strong>, Flow, Completion).</div>
+      </div>
+    </div>
+
+    <!-- 5. UNIT 5 SNAPSHOT -->
+    <div id="cw-u5" class="csheet c-u5">
+      <div class="csheet-title"><span>🟢 U5 · RTOS &amp; RL-RTX SKELETON</span><span class="badge b-u5">UNIT 5</span></div>
+      <ul class="clist">
+        <li><strong>4 States:</strong> <code>INACTIVE → READY ⇄ RUNNING → WAITING → READY</code> (<code>os_tsk_delete_self()</code>→INACTIVE).</li>
+        <li><strong>Kernel (2–5% CPU):</strong> <code>Scheduler</code> + <code>Objects</code> (Tasks, Sem, Mut, Mbx, Evt, Timers) + <code>Services</code> (Context Switch, IPC, Sync, Tick).</li>
+        <li><strong>TCB:</strong> ID, State, Priority (<strong>RTX: higher # = higher prio</strong>, Idle=0), SP, PC, Context regs.</li>
+        <li><strong>Sync:</strong> Binary Sem (0/1) · Counting Sem (0..N) · <strong>Mutex</strong> (Ownership + Recursive + <strong>Priority Inheritance</strong> fixes Priority Inversion L→M→H!).</li>
+        <li><strong>APIs:</strong> <code>os_mbx_declare(m,16); os_mbx_init(&amp;m,sizeof(m)); os_mbx_send/wait(&amp;m,&amp;ptr,0xFFFF)</code> (<code>void *ptr;</code>) · <code>os_evt_set(0x0001,tid)</code> / <code>os_evt_wait_or/and</code> · <code>os_mut_init/wait/release</code> · ISR: <code>isr_evt_set / isr_sem_send / isr_mbx_send</code>.</li>
+      </ul>
+      <div class="cmono">#include &lt;RTL.h&gt;   // 5/10 UNIVERSAL SKELETON
+OS_TID t1, t2;  os_mbx_declare(mbx, 16);  OS_MUT mut;
+__task void task1(void){ while(1){ /* ADC/send/evt_set */ os_dly_wait(10); } }
+__task void task2(void){ void *p; while(1){ os_mbx_wait(&amp;mbx,&amp;p,0xFFFF); } }
+__task void init(void){
+  os_mbx_init(&amp;mbx,sizeof(mbx)); os_mut_init(&amp;mut);
+  t1=os_tsk_create(task1,2); t2=os_tsk_create(task2,1);
+  os_tsk_delete_self();
+}
+int main(void){ HAL_Init(); /* MX_*_Init(); */ os_sys_init(init); }</div>
+    </div>
+  </div>
+
+  <!-- 6. 12 INSTANT QUIZ TRAPS -->
+  <div id="cw-traps" class="csheet c-trap">
+    <div class="csheet-title"><span>💀 12 INSTANT-RECALL QUIZ TRAPS (1–2M FREEBIES)</span><span class="badge b-bad">DON'T MISS</span></div>
+    <div class="trap-grid">
+      <div class="trap"><strong>1. I2C Arb (10110011 vs 10111011):</strong> Loss at <mark>Bit 5</mark> (0 dominant wins; B sends 1, sees 0).</div>
+      <div class="trap"><strong>2. Clock Stretching:</strong> Slow I2C slave holds <mark>SCL LOW</mark> to pause master.</div>
+      <div class="trap"><strong>3. `os_mut_wait` TWICE:</strong> Stays <mark>RUNNING</mark> (RTX mutex is recursive!).</div>
+      <div class="trap"><strong>4. Waiting for Mutex State:</strong> <mark>WAITING / BLOCKED</mark> — NEVER Ready!</div>
+      <div class="trap"><strong>5. `os_evt_wait_and(0xF00F)`:</strong> Waiting for <mark>8 flags</mark> (0xF00F has 8 ones).</div>
+      <div class="trap"><strong>6. `wait(S); wait(S);` on S=m:</strong> Max in CS = <mark>⌊m / 2⌋</mark> processes.</div>
+      <div class="trap"><strong>7. Tick 10ms, CS 1ms:</strong> CPU lost = <mark>10%</mark>.</div>
+      <div class="trap"><strong>8. `os_mbx_wait(m,&amp;ptr,0x1000)`:</strong> <code>void *ptr;</code> · <mark>Blocking</mark> (0 = non-blocking) · <code>OS_TID = U32</code>.</div>
+      <div class="trap"><strong>9. `os_tsk_create(phase,0)`:</strong> Decl = <mark>__task void phase(void);</mark></div>
+      <div class="trap"><strong>10. 19-bit Hamming word:</strong> <mark>5 parity bits</mark> (pos 1,2,4,8,16).</div>
+      <div class="trap"><strong>11. 16 addr × 8 data lines:</strong> Address space = <mark>64 KB</mark>.</div>
+      <div class="trap"><strong>12. Retain value across C calls:</strong> Keyword = <mark>static</mark> (COTS ex = GSM module).</div>
+    </div>
+  </div>
+</section>
+
+<div id="fullPanels">
 
 <!-- ==================== BATTLE PLAN ==================== -->
 <section id="tab-plan" class="panel active">
@@ -2264,6 +2509,7 @@ int main(void) { HAL_Init(); SystemClock_Config(); MX_ADC1_Init(); os_sys_init(i
     <button type="button" onclick="openTab('plan')">Back to 🎯 Battle Plan</button>
   </div>
 </section>
+</div><!-- /#fullPanels -->
 
 </main>
 
@@ -2307,15 +2553,29 @@ themeBtn.addEventListener('click', () => {
   applyTheme(isDark ? 'light' : 'dark');
 });
 
-// Cram Mode Toggle
+// Cram Mode Toggle (5-Min Photographic Cram Wall)
 const cramBtn = document.getElementById('cramBtn');
 function setCram(on) {
   document.body.classList.toggle('cram-mode', on);
   cramBtn.classList.toggle('active-cram', on);
   cramBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  cramBtn.textContent = on ? '🧠 Full Mode' : '⚡ Cram Mode';
+  cramBtn.textContent = on ? '🧠 Full Guide' : '⚡ 5-Min Cram';
+  if (on) {
+    searchBar.classList.remove('open');
+    searchToggle.setAttribute('aria-expanded', 'false');
+    searchResults.classList.remove('open');
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
   try { localStorage.setItem('esd_cram', on ? '1' : '0'); } catch(e) {}
 }
+const searchToggle = document.getElementById('searchToggle');
+const searchBar = document.getElementById('searchBar');
+searchToggle.addEventListener('click', () => {
+  const open = searchBar.classList.toggle('open');
+  searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) document.getElementById('searchInput').focus();
+  else document.getElementById('searchResults').classList.remove('open');
+});
 try { if (localStorage.getItem('esd_cram') === '1') setCram(true); } catch(e) {}
 cramBtn.addEventListener('click', () => setCram(!document.body.classList.contains('cram-mode')));
 
@@ -2382,7 +2642,10 @@ srList.addEventListener('click', e => {
   if (!btn) return;
   const hit = srList._hits[Number(btn.dataset.idx)];
   if (!hit) return;
+  if (document.body.classList.contains('cram-mode')) setCram(false);
   searchResults.classList.remove('open');
+  searchBar.classList.remove('open');
+  searchToggle.setAttribute('aria-expanded', 'false');
   openTab(hit.tabId, hit.el);
 });
 
